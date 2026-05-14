@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Head of Product · A-Pay × CDTI · Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d1e;
+    --bg-2: #11152e;
+    --surface: rgba(255,255,255,0.04);
+    --surface-2: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.18);
+    --text: #f4f5fb;
+    --muted: #8e93b0;
+    --dim: #5b6080;
+    --brand: #2f55f2;       /* CDTI blue */
+    --brand-2: #6e8bff;
+    --accent: #00d4a3;      /* A-Pay teal */
+    --accent-2: #ffd166;    /* highlight gold */
+    --danger: #ff6b8a;
+    --display: 'Bricolage Grotesque', serif;
+    --body: 'Manrope', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+
+  /* ambient orbs background */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::before {
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, var(--brand), transparent 70%);
+    top: -120px; left: -120px;
+    animation: float1 18s ease-in-out infinite;
+  }
+  body::after {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, var(--accent), transparent 70%);
+    bottom: -160px; right: -160px;
+    animation: float2 22s ease-in-out infinite;
+  }
+  @keyframes float1 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(60px,80px) scale(1.1); }
+  }
+  @keyframes float2 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(-80px,-60px) scale(1.15); }
+  }
+
+  /* grain overlay */
+  .grain {
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.07; pointer-events: none; z-index: 1;
+    mix-blend-mode: overlay;
+  }
+
+  /* HEADER */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 44px;
+    z-index: 50;
+  }
+
+  .brand-mark {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .brand-mark .dot {
+    width: 10px; height: 10px;
+    background: linear-gradient(135deg, var(--brand), var(--accent));
+    border-radius: 50%;
+    box-shadow: 0 0 18px var(--brand);
+  }
+  .brand-mark .sep {
+    color: var(--dim); margin: 0 4px;
+  }
+
+  /* language switch */
+  .lang-switch {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .lang-switch button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 8px 16px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(.2,.8,.2,1);
+    text-transform: uppercase;
+  }
+  .lang-switch button.active {
+    background: var(--text);
+    color: var(--bg);
+    box-shadow: 0 4px 18px rgba(255,255,255,0.12);
+  }
+
+  /* SLIDE */
+  .stage {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 100px 80px 100px;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.8,.2,1);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+  .slide.prev {
+    transform: translateX(-40px);
+  }
+
+  /* hide scrollbars but allow scroll */
+  .slide::-webkit-scrollbar { width: 6px; }
+  .slide::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+  /* common slide elements */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .slide-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+  h1 { font-size: clamp(48px, 6vw, 96px); }
+  h2 { font-size: clamp(32px, 4vw, 58px); margin-bottom: 28px; }
+  h3 { font-size: 22px; letter-spacing: -0.01em; }
+  p { color: var(--muted); line-height: 1.6; font-size: 16px; }
+
+  .highlight {
+    background: linear-gradient(120deg, var(--brand), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .highlight-2 {
+    color: var(--accent-2);
+  }
+
+  /* ===== SLIDE 1: COVER ===== */
+  .cover {
+    justify-content: space-between;
+  }
+  .cover-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .cover-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+    text-align: right;
+  }
+  .cover-title h1 {
+    margin-top: 60px;
+    font-size: clamp(56px, 8.5vw, 140px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+  .cover-title h1 .line2 {
+    display: block;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .cover-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .cover-tag .pulse {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0,212,163,0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(0,212,163,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,212,163,0); }
+  }
+
+  /* ===== SLIDE 2: MARKET ===== */
+  .market-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    flex: 1;
+  }
+  .stats-bento {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card:hover {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+  .stat-card.big {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(47,85,242,0.15), rgba(0,212,163,0.06));
+    border-color: rgba(47,85,242,0.3);
+  }
+  .stat-value {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 42px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .stat-card.big .stat-value { font-size: 58px; }
+  .stat-unit {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.4;
+  }
+  .stat-card .trend {
+    position: absolute; top: 18px; right: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  .competitors {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .comp-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 8px;
+  }
+  .comp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+  .comp-row:hover { border-color: var(--border-strong); }
+  .comp-name {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .comp-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+  .comp-metric {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .apay-position {
+    margin-top: 14px;
+    padding: 18px;
+    background: linear-gradient(120deg, rgba(0,212,163,0.1), rgba(47,85,242,0.05));
+    border: 1px solid rgba(0,212,163,0.25);
+    border-radius: 14px;
+  }
+  .apay-position .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  /* ===== SLIDE 3: CORE FUNCTIONAL ===== */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    flex: 1;
+  }
+  .feature {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .feature:hover {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+  }
+  .feature .icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .feature h3 { font-size: 18px; }
+  .feature p { font-size: 13px; line-height: 1.5; }
+  .feature .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+    margin-top: auto;
+  }
+
+  /* tariffs strip */
+  .tariffs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .tariff {
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tariff.silver { background: linear-gradient(135deg, rgba(160,160,180,0.1), transparent); }
+  .tariff.gold { background: linear-gradient(135deg, rgba(255,209,102,0.1), transparent); border-color: rgba(255,209,102,0.2); }
+  .tariff.platinum { background: linear-gradient(135deg, rgba(47,85,242,0.15), transparent); border-color: rgba(47,85,242,0.3); }
+  .tariff .name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .tariff .commission {
+    font-family: var(--mono);
+    font-size: 22px;
+    color: var(--accent);
+  }
+  .tariff .detail {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ===== SLIDE 4: UAV & NSM ===== */
+  .uav-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    flex: 1;
+  }
+  .uav-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .uav-card.nsm {
+    background: linear-gradient(135deg, rgba(47,85,242,0.18), rgba(0,212,163,0.08));
+    border-color: rgba(0,212,163,0.3);
+  }
+  .uav-card h3 { margin-bottom: 16px; }
+  .uav-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .uav-card li {
+    padding-left: 24px;
+    position: relative;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .uav-card li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 10px;
+    width: 14px; height: 1px;
+    background: var(--accent);
+  }
+  .nsm-metric {
+    margin: 20px 0 12px;
+    padding: 22px;
+    background: rgba(0,0,0,0.25);
+    border: 1px dashed rgba(0,212,163,0.4);
+    border-radius: 14px;
+  }
+  .nsm-metric .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .nsm-metric .formula {
+    font-family: var(--display);
+    font-size: 24px;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .sub-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .sub-m {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  /* ===== SLIDE 5: VALUES ===== */
+  .values-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    flex: 1;
+  }
+  .vcol h3 {
+    font-size: 24px;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+  .vcol h3 .num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  .vlist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .vlist li {
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: all 0.3s ease;
+  }
+  .vlist li:hover {
+    border-color: var(--border-strong);
+    transform: translateX(4px);
+  }
+  .vlist li .title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .vlist li .desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ===== SLIDE 6: RISKS ===== */
+  .risks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    flex: 1;
+  }
+  .risk {
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(255,107,138,0.05), transparent);
+    border: 1px solid rgba(255,107,138,0.15);
+    border-radius: 16px;
+    display: flex;
+    gap: 16px;
+    transition: all 0.4s ease;
+  }
+  .risk:hover {
+    border-color: rgba(255,107,138,0.35);
+    background: linear-gradient(135deg, rgba(255,107,138,0.1), transparent);
+  }
+  .risk .severity {
+    width: 38px; height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(255,107,138,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--danger);
+    font-weight: 700;
+  }
+  .risk h3 { font-size: 16px; margin-bottom: 6px; }
+  .risk p { font-size: 13px; line-height: 1.5; }
+
+  /* ===== SLIDE 7: FUTURE ===== */
+  .future-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+  .horizon {
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 32px;
+    align-items: center;
+    transition: all 0.4s ease;
+  }
+  .horizon:hover {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+  .horizon-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .horizon-tag .year {
+    font-family: var(--display);
+    font-size: 28px;
+    color: var(--text);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .horizon h3 { font-size: 18px; margin-bottom: 8px; }
+  .horizon p { font-size: 14px; }
+
+  /* ===== SLIDE 8: WHY ME ===== */
+  .why-layout {
+    display: grid;
+    grid-template-columns: 0.7fr 1fr;
+    gap: 40px;
+    flex: 1;
+  }
+  .why-quote {
+    align-self: center;
+    font-family: var(--display);
+    font-size: 38px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .why-quote .accent { color: var(--accent); }
+  .why-match {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .match-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    align-items: center;
+  }
+  .match-row .req {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .match-row .me {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .match-row .me::before {
+    content: '✓';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-weight: 700;
+  }
+  .why-note {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ===== SLIDE 9: CLOSING ===== */
+  .closing {
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+    padding-top: 130px;
+  }
+  .closing h1 {
+    font-size: clamp(56px, 8.5vw, 130px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .closing .sub {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted);
+    font-size: 24px;
+    margin-top: 16px;
+    max-width: 700px;
+  }
+  .closing-cta {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .closing-cta .badge {
+    padding: 14px 22px;
+    border: 1px solid var(--border-strong);
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    background: var(--surface);
+  }
+
+  /* NAVIGATION */
+  .nav {
+    position: fixed;
+    bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    background: rgba(10,13,30,0.7);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .nav button {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav button:hover {
+    background: var(--surface-2);
+    transform: scale(1.05);
+  }
+  .nav button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .dot.active {
+    background: var(--text);
+    width: 22px;
+    border-radius: 100px;
+  }
+  .counter {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding: 0 12px;
+    min-width: 56px;
+    text-align: center;
+  }
+
+  /* progress bar */
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--brand), var(--accent));
+    width: 0%;
+    transition: width 0.6s cubic-bezier(.2,.8,.2,1);
+    z-index: 100;
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  /* helper for hidden by language */
+  [data-lang]:not(.show) { display: none; }
+
+  /* ====== REFERENCE LINKS ====== */
+  /* whole-card link variant */
+  a.stat-card, a.comp-row, a.tariff, a.feature, a.horizon, a.risk {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+  }
+  a.stat-card { display: flex; flex-direction: column; justify-content: space-between; }
+  a.stat-card, a.feature { display: flex; flex-direction: column; }
+  a.comp-row, a.horizon { display: grid; align-items: center; }
+  a.comp-row { display: flex; justify-content: space-between; }
+  a.horizon { grid-template-columns: 130px 1fr; }
+  a.risk { display: flex; gap: 16px; }
+  a.tariff { display: flex; flex-direction: column; gap: 4px; }
+
+  /* the small "↗" indicator shown when card is a link */
+  a.stat-card::after, a.comp-row::after, a.tariff::after, a.feature::after, a.horizon::after, a.risk::after {
+    content: '↗';
+    position: absolute;
+    top: 14px; right: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+  a.comp-row::after, a.tariff::after { top: 50%; right: 14px; transform: translateY(-50%); }
+  a.stat-card, a.tariff, a.feature, a.horizon, a.risk, a.comp-row { position: relative; }
+  a.stat-card:hover::after, a.comp-row:hover::after, a.tariff:hover::after,
+  a.feature:hover::after, a.horizon:hover::after, a.risk:hover::after {
+    opacity: 1; color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+  a.comp-row:hover::after, a.tariff:hover::after {
+    transform: translateY(-50%) translate(2px, 0);
+  }
+
+  /* inline number link */
+  a.ref-link {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(0,212,163,0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  a.ref-link:hover {
+    border-bottom-color: var(--accent);
+    color: var(--accent-2);
+  }
+
+  /* sources footer block */
+  .sources-block {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 24px;
+  }
+  .sources-block a {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sources-block a:hover { color: var(--accent); }
+  .sources-block a .ref-n {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .sources-block a .ref-domain {
+    color: var(--dim);
+    font-size: 10px;
+  }
+
+  /* responsive small screens */
+  @media (max-width: 980px) {
+    .slide { padding: 80px 28px 90px; }
+    .topbar { padding: 16px 24px; }
+    .market-grid, .uav-layout, .values-layout, .why-layout { grid-template-columns: 1fr; gap: 20px; }
+    .features-grid, .risks-grid { grid-template-columns: 1fr 1fr; }
+    .stats-bento { grid-template-columns: 1fr 1fr; }
+    .horizon { grid-template-columns: 1fr; gap: 8px; }
+    .why-quote { font-size: 26px; }
+  }
+  @media (max-width: 640px) {
+    .features-grid, .risks-grid, .tariffs { grid-template-columns: 1fr; }
+    .stats-bento { grid-template-columns: 1fr; }
+    .stat-card.big { grid-column: span 1; }
+    .cover-top { flex-direction: column; gap: 14px; }
+    .cover-meta { text-align: left; }
+    .match-row { grid-template-columns: 1fr; gap: 4px; }
+    .sources-block { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="brand-mark">
+    <span class="dot"></span>
+    <span>CDTI</span>
+    <span class="sep">×</span>
+    <span style="color:var(--accent)">A-Pay</span>
+  </div>
+  <div class="lang-switch" role="tablist">
+    <button class="active" data-set-lang="ru">RU</button>
+    <button data-set-lang="uz">UZ</button>
+  </div>
+</header>
+
+<main class="stage">
+
+  <!-- ======= SLIDE 1: COVER ======= -->
+  <section class="slide cover active" data-slide="1">
+    <div class="cover-top">
+      <div>
+        <div class="eyebrow">
+          <span data-lang="ru" class="show">Презентация · Head of Product · B2B стрим</span>
+          <span data-lang="uz">Taqdimot · Head of Product · B2B strim</span>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <div>CDTI / A-Pay Business</div>
+        <div data-lang="ru" class="show">Ташкент · 2026</div>
+        <div data-lang="uz">Toshkent · 2026</div>
+      </div>
+    </div>
+
+    <div class="cover-title">
+      <h1>
+        <span data-lang="ru" class="show">
+          <span class="highlight">A-Pay Business.</span>
+          <span class="line2">Стратегия следующей волны.</span>
+        </span>
+        <span data-lang="uz">
+          <span class="highlight">A-Pay Business.</span>
+          <span class="line2">Keyingi to'lqin strategiyasi.</span>
+        </span>
+      </h1>
+    </div>
+
+    <div class="cover-bottom">
+      <div class="cover-tag">
+        <span class="pulse"></span>
+        <span data-lang="ru" class="show">Pitch для интервью · Head of Product</span>
+        <span data-lang="uz">Intervyu uchun pitch · Head of Product</span>
+      </div>
+      <div class="cover-meta">
+        <div data-lang="ru" class="show">Подготовлено кандидатом</div>
+        <div data-lang="uz">Nomzod tomonidan tayyorlandi</div>
+        <div style="opacity:0.5; margin-top:4px">→ <span data-lang="ru" class="show">используйте стрелки или клавиши ← →</span><span data-lang="uz">strelkalardan yoki ← → tugmalaridan foydalaning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SLIDE 2: MARKET & POSITION ======= -->
+  <section class="slide" data-slide="2">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:30px;">
+      <div>
+        <div class="eyebrow">
+          <span data-lang="ru" class="show">01 · Рынок и позиция</span>
+          <span data-lang="uz">01 · Bozor va pozitsiya</span>
+        </div>
+        <h2>
+          <span data-lang="ru" class="show">Узбекистан — самый быстрорастущий <span class="highlight">finтех-рынок</span> Центральной Азии</span>
+          <span data-lang="uz">O'zbekiston — Markaziy Osiyodagi eng tez o'sayotgan <span class="highlight">fintex bozori</span></span>
+        </h2>
+      </div>
+      <div class="slide-num">02 / 09</div>
+    </div>
+
+    <div class="market-grid">
+      <div class="stats-bento">
+        <a class="stat-card big" href="https://www.statista.com/outlook/fmo/digital-payments/uzbekistan" target="_blank" rel="noopener">
+          <div>
+            <div class="stat-value">$9.73<span style="font-size:0.5em; color:var(--muted)"> млрд</span></div>
+            <div class="stat-label" data-lang="ru" >
+              <span class="show">Объём рынка цифровых платежей Узбекистана, 2025 · Statista</span>
+            </div>
+            <div class="stat-label" data-lang="uz">
+              O'zbekiston raqamli to'lov bozori hajmi, 2025 · Statista
+            </div>
+          </div>
+          <div class="trend">↗ CAGR 31% → $28.76B (2029)</div>
+        </a>
+
+        <a class="stat-card" href="https://finovate.com/finovate-global-uzbekistan-fintech-innovation-and-banking-breakthroughs-in-central-asia/" target="_blank" rel="noopener">
+          <div class="stat-value">37<span class="stat-unit"> млн</span></div>
+          <div class="stat-label">
+            <span data-lang="ru" class="show">Население — самый крупный рынок ЦА</span>
+            <span data-lang="uz">Aholi — MOning eng katta bozori</span>
+          </div>
+        </a>
+
+        <a class="stat-card" href="https://www.8b.world/blog/uzbekistan-fintech-market-ecosystem" target="_blank" rel="noopener">
+          <div class="stat-value">35M+</div>
+          <div class="stat-label">
+            <span data-lang="ru" class="show">Карт Uzcard + HUMO в обороте</span>
+            <span data-lang="uz">Muomaladagi Uzcard + HUMO kartalari</span>
+          </div>
+        </a>
+
+        <a class="stat-card" href="https://www.8b.world/blog/uzbekistan-fintech-market-ecosystem" target="_blank" rel="noopener">
+          <div class="stat-value">184K</div>
+          <div class="stat-label">
+            <span data-lang="ru" class="show">POS-терминалов по стране</span>
+            <span data-lang="uz">Mamlakat bo'ylab POS-terminallar</span>
+          </div>
+        </a>
+
+        <a class="stat-card" href="https://www.8b.world/blog/uzbekistan-fintech-market-ecosystem" target="_blank" rel="noopener">
+          <div class="stat-value">$10.2B</div>
+          <div class="stat-label">
+            <span data-lang="ru" class="show">FPS-транзакций / месяц (июль '25)</span>
+            <span data-lang="uz">FPS tranzaksiyalari / oy (iyul '25)</span>
+          </div>
+        </a>
+      </div>
+
+      <div>
+        <div class="comp-title">
+          <span data-lang="ru" class="show">Ключевые игроки</span>
+          <span data-lang="uz">Asosiy o'yinchilar</span>
+        </div>
+        <div class="competitors">
+          <a class="comp-row" href="https://astanatimes.com/2025/07/halyk-bank-and-uzbekistans-click-join-forces-in-major-fintech-deal/" target="_blank" rel="noopener">
+            <div><span class="comp-name">Click</span><span class="comp-sub">Halyk Bank, 49% ($176.4M, 2025)</span></div>
+            <div class="comp-metric">20M+ users</div>
+          </a>
+          <a class="comp-row" href="https://ffnews.com/newsarticle/fintech/tbc-uzbekistan-fintech-top-200/" target="_blank" rel="noopener">
+            <div><span class="comp-name">Payme</span><span class="comp-sub">TBC UZ</span></div>
+            <div class="comp-metric">19.7M ecosystem</div>
+          </a>
+          <a class="comp-row" href="https://uzum.com/en/" target="_blank" rel="noopener">
+            <div><span class="comp-name">Uzum</span><span class="comp-sub">first unicorn</span></div>
+            <div class="comp-metric">$2.3B valuation</div>
+          </a>
+          <a class="comp-row" href="https://samboboev.medium.com/deep-dive-payments-in-uzbekistan-f07981902911" target="_blank" rel="noopener">
+            <div><span class="comp-name">Paynet, Beepul</span></div>
+            <div class="comp-metric">niche / regional</div>
+          </a>
+        </div>
+
+        <div class="apay-position">
+          <div class="label">
+            <span data-lang="ru" class="show">Позиция A-Pay</span>
+            <span data-lang="uz">A-Pay pozitsiyasi</span>
+          </div>
+          <div style="font-size:15px; line-height:1.5">
+            <span data-lang="ru" class="show"><b>E-money first + B2B-стек.</b> <a class="ref-link" href="https://a-pay.uz/" target="_blank" rel="noopener">Лицензия ЦБ РУз №21</a>. Единственная экосистема <a class="ref-link" href="https://cdti.uz/" target="_blank" rel="noopener">CDTI (200K+ клиентов, 90+ филиалов)</a>, объединяющая <b>электронный кошелёк (APS)</b>, <b>эквайринг</b>, <b>Smart Business POS</b> и <b>X-File</b> — комплексное решение для МСБ под одной крышей.</span>
+            <span data-lang="uz"><b>E-money first + B2B-stack.</b> <a class="ref-link" href="https://a-pay.uz/" target="_blank" rel="noopener">O'zR MB litsenziyasi №21</a>. <a class="ref-link" href="https://cdti.uz/" target="_blank" rel="noopener">CDTI ning yagona ekotizimi (200K+ mijoz, 90+ filial)</a>: <b>elektron hamyon (APS)</b>, <b>ekvayring</b>, <b>Smart Business POS</b> va <b>X-File</b>ni birlashtirgan — KOB uchun bir tomli kompleks yechim.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SLIDE 3: CORE FUNCTIONAL ======= -->
+  <section class="slide" data-slide="3">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px;">
+      <div>
+        <div class="eyebrow">
+          <span data-lang="ru" class="show">02 · Core Functional</span>
+          <span data-lang="uz">02 · Asosiy funksional</span>
+        </div>
+        <h2>
+          <span data-lang="ru" class="show">Что уже работает <span class="highlight">в A-Pay Business</span></span>
+          <span data-lang="uz">A-Pay Business da <span class="highlight">nima allaqachon ishlamoqda</span></span>
+        </h2>
+      </div>
+      <div class="slide-num">03 / 09</div>
+    </div>
+
+    <div class="features-grid">
+      <a class="feature" href="https://a-pay.uz/" target="_blank" rel="noopener">
+        <div class="icon">💳</div>
+        <h3>APS-кошелёк</h3>
+        <p>
+          <span data-lang="ru" class="show">Электронные деньги по лицензии ЦБ РУз №21. P2P между APS = 0%. Пополнение с карты и через сеть агентов.</span>
+          <span data-lang="uz">O'zR MB №21 litsenziyasi bo'yicha elektron pul. APS-lar orasida P2P = 0%. Karta va agentlar tarmog'i orqali to'ldirish.</span>
+        </p>
+        <div class="num">CORE · #01 · a-pay.uz</div>
+      </a>
+      <a class="feature" href="https://a-pay.uz/" target="_blank" rel="noopener">
+        <div class="icon">↻</div>
+        <h3>Cashback engine</h3>
+        <p>
+          <span data-lang="ru" class="show">До <b>3%</b> онлайн, до <b>2%</b> офлайн. Главный retention-driver и конкурентное преимущество vs Click/Payme.</span>
+          <span data-lang="uz"><b>3% gacha</b> onlayn, <b>2% gacha</b> oflayn. Asosiy retention-drayver va Click/Payme dan ustunlik.</span>
+        </p>
+        <div class="num">CORE · #02 · a-pay.uz</div>
+      </a>
+      <a class="feature" href="https://a-pay.uz/business" target="_blank" rel="noopener">
+        <div class="icon">⌬</div>
+        <h3>
+          <span data-lang="ru" class="show">Эквайринг</span>
+          <span data-lang="uz">Ekvayring</span>
+        </h3>
+        <p>
+          <span data-lang="ru" class="show">Торговый и интернет-эквайринг. Единый QR, приём карт, рассрочка, кредитные карты — на тарифах Gold/Platinum.</span>
+          <span data-lang="uz">Savdo va internet ekvayring. Yagona QR, kartalarni qabul qilish, bo'lib to'lash, kredit kartalar — Gold/Platinum tariflarda.</span>
+        </p>
+        <div class="num">CORE · #03 · a-pay.uz/business</div>
+      </a>
+      <a class="feature" href="https://smartpos.uz/" target="_blank" rel="noopener">
+        <div class="icon">▦</div>
+        <h3>Smart Business POS</h3>
+        <p>
+          <span data-lang="ru" class="show">Онлайн-ККМ + учёт склада + аналитика. Прямая интеграция с A-Pay — деньги, чек и отчёт в одной воронке.</span>
+          <span data-lang="uz">Onlayn-KKM + ombor hisobi + analitika. A-Pay bilan to'g'ridan-to'g'ri integratsiya — pul, chek va hisobot bitta voronkada.</span>
+        </p>
+        <div class="num">CORE · #04 · smartpos.uz</div>
+      </a>
+      <a class="feature" href="https://cdti.uz/" target="_blank" rel="noopener">
+        <div class="icon">⎘</div>
+        <h3>X-File · EDI</h3>
+        <p>
+          <span data-lang="ru" class="show">Электронный документооборот B2B. Дополнительная привязка мерчанта к экосистеме CDTI.</span>
+          <span data-lang="uz">B2B elektron hujjat aylanishi. Merchantni CDTI ekotizimiga qo'shimcha bog'lash.</span>
+        </p>
+        <div class="num">CORE · #05 · cdti.uz</div>
+      </a>
+      <a class="feature" href="https://a-pay.uz/business" target="_blank" rel="noopener">
+        <div class="icon">⚐</div>
+        <h3>
+          <span data-lang="ru" class="show">Маркетплейс мерчантов</span>
+          <span data-lang="uz">Merchantlar marketpleysi</span>
+        </h3>
+        <p>
+          <span data-lang="ru" class="show">Витрина партнёров в приложении A-Pay = бесплатный канал трафика для МСБ на тарифах Gold/Platinum.</span>
+          <span data-lang="uz">A-Pay ilovasidagi hamkorlar vitrinasi = Gold/Platinum tariflardagi KOB uchun bepul trafik kanali.</span>
+        </p>
+        <div class="num">CORE · #06 · a-pay.uz/business</div>
+      </a>
+    </div>
+
+    <div class="tariffs">
+      <a class="tariff silver" href="https://a-pay.uz/business" target="_blank" rel="noopener">
+        <div class="name">Silver</div>
+        <div class="commission">1.5%</div>
+        <div class="detail">
+          <span data-lang="ru" class="show">Базовый приём оплат, без рекламы и агентства</span>
+          <span data-lang="uz">Asosiy to'lov qabul qilish, reklama va agentliksiz</span>
+        </div>
+      </a>
+      <a class="tariff gold" href="https://a-pay.uz/business" target="_blank" rel="noopener">
+        <div class="name">Gold</div>
+        <div class="commission">2.9%</div>
+        <div class="detail">
+          <span data-lang="ru" class="show">+ кредитки, рассрочка, реклама в приложении</span>
+          <span data-lang="uz">+ kredit kartalar, bo'lib to'lash, ilovada reklama</span>
+        </div>
+      </a>
+      <a class="tariff platinum" href="https://a-pay.uz/business" target="_blank" rel="noopener">
+        <div class="name">Platinum</div>
+        <div class="commission">7%+</div>
+        <div class="detail">
+          <span data-lang="ru" class="show">Premium-витрина, моментальный вывод 0%, агентство</span>
+          <span data-lang="uz">Premium vitrina, bir zumda yechib olish 0%, agentlik</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======= SLIDE 4: UAV & NORTH STAR ======= -->
+  <section class="slide" data-slide="4">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:30px;">
+      <div>
+        <div class="eyebrow">
+          <span data-lang="ru" class="show">03 · UAV · North Star Metric</span>
+          <span data-lang="uz">03 · UAV · North Star Metric</span>
+        </div>
+        <h2>
+          <span data-lang="ru" class="show">Чем мы <span class="highlight">отличаемся</span> и как меряем рост</span>
+          <span data-lang="uz">Biz nima bilan <span class="highlight">farqlanamiz</span> va o'sishni qanday o'lchaymiz</span>
+        </h2>
+      </div>
+      <div class="slide-num">04 / 09</div>
+    </div>
+
+    <div class="uav-layout">
+      <div class="uav-card">
+        <div class="eyebrow" style="margin-bottom:8px">
+          <span data-lang="ru" class="show">Unique Acquisition Value</span>
+          <span data-lang="uz">Unique Acquisition Value</span>
+        </div>
+        <h3>
+          <span data-lang="ru" class="show">"Одна точка входа" для МСБ-предпринимателя</span>
+          <span data-lang="uz">KOB tadbirkori uchun "bitta kirish nuqtasi"</span>
+        </h3>
+        <p style="margin-top:8px">
+          <span data-lang="ru" class="show">Конкуренты дают <b>либо</b> платежи (Click/Payme), <b>либо</b> кассу (Billz), <b>либо</b> e-com (Uzum). A-Pay × CDTI — <b>единственный стек</b>, который покрывает мерчанта от ККМ до приёма оплаты, кешбэка покупателю и рекламы партнёра в одном приложении.</span>
+          <span data-lang="uz">Raqobatchilar <b>yoki</b> to'lov (Click/Payme), <b>yoki</b> kassa (Billz), <b>yoki</b> e-com (Uzum) beradi. A-Pay × CDTI — KKM dan tortib to'lov qabul qilish, xaridor uchun cashback va hamkor reklamasigacha bitta ilovada qamrab oladigan <b>yagona stack</b>.</span>
+        </p>
+        <ul>
+          <li>
+            <span data-lang="ru" class="show"><b>Cashback engine</b> создаёт buyer-side магнит → merchant видит трафик из A-Pay приложения</span>
+            <span data-lang="uz"><b>Cashback engine</b> buyer-side magnit yaratadi → merchant A-Pay ilovasidan trafik ko'radi</span>
+          </li>
+          <li>
+            <span data-lang="ru" class="show"><b>POS + acquiring + e-money</b> в одной интеграции = низкий switching cost вверх по тарифу</span>
+            <span data-lang="uz"><b>POS + acquiring + e-money</b> bitta integratsiyada = tarif bo'yicha tepaga switching cost past</span>
+          </li>
+          <li>
+            <span data-lang="ru" class="show"><b>200K+ клиентов и 90+ филиалов CDTI</b> — оффлайн-канал, которого нет у TBC и Halyk в МСБ-сегменте</span>
+            <span data-lang="uz"><b>200K+ mijoz va 90+ CDTI filiali</b> — TBC va Halyk da KOB segmentida bo'lmagan oflayn kanal</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="uav-card nsm">
+        <div class="eyebrow" style="margin-bottom:8px; color:var(--accent-2)">
+          <span data-lang="ru" class="show">North Star Metric</span>
+          <span data-lang="uz">North Star Metric</span>
+        </div>
+        <h3>
+          <span data-lang="ru" class="show">GMV, прошедший через мерчантов A-Pay Business</span>
+          <span data-lang="uz">A-Pay Business merchantlari orqali o'tgan GMV</span>
+        </h3>
+        <p style="margin-top:8px">
+          <span data-lang="ru" class="show">Одна метрика связывает три вещи: ценность для бизнеса, ценность для пользователя и комиссионный доход CDTI.</span>
+          <span data-lang="uz">Bitta metrika uch narsani bog'laydi: biznes uchun qiymat, foydalanuvchi uchun qiymat va CDTI ning komissiya daromadi.</span>
+        </p>
+
+        <div class="nsm-metric">
+          <div class="label">NSM</div>
+          <div class="formula">
+            <span style="color:var(--accent-2)">Active Merchants</span>
+            <span style="color:var(--dim)"> × </span>
+            <span style="color:var(--accent-2)">Tx per Merchant</span>
+            <span style="color:var(--dim)"> × </span>
+            <span style="color:var(--accent-2)">Avg Tx Size</span>
+          </div>
+        </div>
+
+        <div class="sub-metrics">
+          <div class="sub-m">→ MAU мерчантов</div>
+          <div class="sub-m">→ Take rate (effective)</div>
+          <div class="sub-m">→ Tariff upgrade rate</div>
+          <div class="sub-m">→ Cashback redemption %</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SLIDE 5: VALUES & GOALS ======= -->
+  <section class="slide" data-slide="5">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:30px;">
+      <div>
+        <div class="eyebrow">
+          <span data-lang="ru" class="show">04 · Ценности и цели</span>
+          <span data-lang="uz">04 · Qadriyatlar va maqsadlar</span>
+        </div>
+        <h2>
+          <span data-lang="ru" class="show">Что <span class="highlight">движет</span> CDTI — и куда идём</span>
+          <span data-lang="uz">CDTI ni <span class="highlight">harakatlantiradigan</span> narsa — va qaerga ketyapmiz</span>
+        </h2>
+      </div>
+      <div class="slide-num">05 / 09</div>
+    </div>
+
+    <div class="values-layout">
+      <div class="vcol">
+        <h3><span class="num">VALUES</span>
+          <span data-lang="ru" class="show">Ключевые ценности</span>
+          <span data-lang="uz">Asosiy qadriyatlar</span>
+        </h3>
+        <ul class="vlist">
+          <li>
+            <div class="title">
+              <span data-lang="ru" class="show">Доверие и долгосрочные отношения</span>
+              <span data-lang="uz">Ishonch va uzoq muddatli munosabatlar</span>
+            </div>
+            <div class="desc">
+              <span data-lang="ru" class="show">Из текста вакансии: "мы ценим и строим наши отношения на доверии, соблюдая все обязательства". Это означает product decisions не ради краткосрочной выручки.</span>
+              <span data-lang="uz">Vakansiya matnidan: "biz munosabatlarimizni ishonchga asoslangan holda quramiz". Bu qisqa muddatli daromad uchun emas, mahsulot qarorlari degani.</span>
+            </div>
+          </li>
+          <li>
+            <div class="title">
+              <span data-lang="ru" class="show">Деловая этика и прозрачность</span>
+              <span data-lang="uz">Biznes etikasi va shaffoflik</span>
+            </div>
+            <div class="desc">
+              <span data-lang="ru" class="show">Высокие стандарты — с сотрудниками, клиентами и партнёрами. Влияет на коммуникацию tariffs и условий комиссий.</span>
+              <span data-lang="uz">Yuqori standartlar — xodimlar, mijozlar va hamkorlar bilan. Tariflar va komissiya shartlarini etkazishga ta'sir qiladi.</span>
+            </div>
+          </li>
+          <li>
+            <div class="title">
+              <span data-lang="ru" class="show">Цифровая безопасность данных</span>
+              <span data-lang="uz">Ma'lumotlarning raqamli xavfsizligi</span>
+            </div>
+            <div class="desc">
+              <span data-lang="ru" class="show">"Передовые технологии шифрования и защиты информации" — критично для лицензии ЦБ и merchant trust.</span>
+              <span data-lang="uz">"Ilg'or shifrlash va ma'lumot himoyasi texnologiyalari" — MB litsenziyasi va merchant ishonchi uchun muhim.</span>
+            </div>
+          </li>
+          <li>
+            <div class="title">
+              <span data-lang="ru" class="show">Социальное и устойчивое развитие</span>
+              <span data-lang="uz">Ijtimoiy va barqaror rivojlanish</span>
+            </div>
+            <div class="desc">
+              <span data-lang="ru" class="show">Финансовая инклюзия МСБ, поддержка предпринимателей в регионах — рамка для продуктовых приоритетов.</span>
+              <span data-lang="uz">KOB ning moliyaviy inklyuziyasi, hududlarda tadbirkorlarni qo'llab-quvvatlash — mahsulot ustuvorliklari uchun ramka.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="vcol">
+        <h3><span class="num">GOALS</span>
+          <span data-lang="ru" class="show">Стратегические цели B2B-стрима</span>
+          <span data-lang="uz">B2B strim strategik maqsadlari</span>
+        </h3>
+        <ul class="vlist">
+          <li>
+            <div class="title">
+              <span data-lang="ru" class="show">#1 e-money платформа для МСБ Узбекистана</span>
+              <span data-lang="uz">O'zbekiston KOB i uchun №1 e-money platforma</span>
+            </div>
+            <div class="desc">
+              <span data-lang="ru" class="show">Не догонять Click/Payme в P2P, а выиграть нишу "all-in-one" для предпринимателя.</span>
+              <span data-lang="uz">P2P da Click/Payme ga yetib olish emas, tadbirkor uchun "all-in-one" niche ni yutib olish.</span>
+            </div>
+          </li>
+          <li>
+            <div class="title">
+              <span data-lang="ru" class="show">Масштабировать "POS + платежи + аналитика"</span>
+              <span data-lang="uz">"POS + to'lov + analitika" ni kengaytirish</span>
+            </div>
+            <div class="desc">
+              <span data-lang="ru" class="show">Перевести существующих Smart Business клиентов в A-Pay-эквайринг → 2x take rate без CAC.</span>
+              <span data-lang="uz">Mavjud Smart Business mijozlarni A-Pay ekvayringga o'tkazish → CAC siz 2x take rate.</span>
+            </div>
+          </li>
+          <li>
+            <div class="title">
+              <span data-lang="ru" class="show">Рост комиссионного дохода и PnL продукта</span>
+              <span data-lang="uz">Komissiya daromadi va mahsulot PnL o'sishi</span>
+            </div>
+            <div class="desc">
+              <span data-lang="ru" class="show">Прямая ответственность Head of Product: повышение доли Gold/Platinum, снижение churn, выход в плюс по unit-экономике.</span>
+              <span data-lang="uz">Head of Product ning to'g'ridan-to'g'ri javobgarligi: Gold/Platinum ulushini oshirish, churn ni kamaytirish, unit-iqtisodiyot bo'yicha plyusga chiqish.</span>
+            </div>
+          </li>
+          <li>
+            <div class="title">
+              <span data-lang="ru" class="show">Партнёрская сеть и каналы продаж</span>
+              <span data-lang="uz">Hamkorlik tarmog'i va savdo kanallari</span>
+            </div>
+            <div class="desc">
+              <span data-lang="ru" class="show">"Выстраивание партнёрской сети с коммерцией" — прямая фраза из вакансии. Регулярные сделки с retail и FMCG.</span>
+              <span data-lang="uz">"Tijorat bilan hamkorlik tarmog'ini qurish" — vakansiyadan to'g'ridan-to'g'ri ibora. Retail va FMCG bilan muntazam bitimlar.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SLIDE 6: RISKS ======= -->
+  <section class="slide" data-slide="6">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:30px;">
+      <div>
+        <div class="eyebrow">
+          <span data-lang="ru" class="show">05 · Риски и проблемы</span>
+          <span data-lang="uz">05 · Risklar va muammolar</span>
+        </div>
+        <h2>
+          <span data-lang="ru" class="show">Где можем <span style="color:var(--danger)">споткнуться</span> — и о чём важно говорить честно</span>
+          <span data-lang="uz">Qaerda <span style="color:var(--danger)">qoqilishimiz</span> mumkin — va nima haqida ochiq gaplashish kerak</span>
+        </h2>
+      </div>
+      <div class="slide-num">06 / 09</div>
+    </div>
+
+    <div class="risks-grid">
+      <div class="risk">
+        <div class="severity">H</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">Уплотнение конкуренции в B2B</span>
+            <span data-lang="uz">B2B da raqobatning zichlashishi</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show"><a class="ref-link" href="https://astanatimes.com/2025/07/halyk-bank-and-uzbekistans-click-join-forces-in-major-fintech-deal/" target="_blank" rel="noopener">Halyk купил 49% Click за $176.4M</a> (июль 2025), <a class="ref-link" href="https://ffnews.com/newsarticle/fintech/tbc-uzbekistan-fintech-top-200/" target="_blank" rel="noopener">TBC масштабирует SME-banking + BILLZ</a> (M&A 2025), <a class="ref-link" href="https://uzum.com/en/" target="_blank" rel="noopener">Uzum</a> строит супер-апп. Все идут в МСБ-сегмент.</span>
+            <span data-lang="uz"><a class="ref-link" href="https://astanatimes.com/2025/07/halyk-bank-and-uzbekistans-click-join-forces-in-major-fintech-deal/" target="_blank" rel="noopener">Halyk Click ning 49% ini $176.4M ga sotib oldi</a> (2025 iyul), <a class="ref-link" href="https://ffnews.com/newsarticle/fintech/tbc-uzbekistan-fintech-top-200/" target="_blank" rel="noopener">TBC SME-banking + BILLZ ni kengaytirmoqda</a> (2025 M&A), <a class="ref-link" href="https://uzum.com/en/" target="_blank" rel="noopener">Uzum</a> super-ilova qurmoqda. Hammasi KOB ga ketyapti.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="risk">
+        <div class="severity">H</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">Ценовая война на комиссиях</span>
+            <span data-lang="uz">Komissiyalar bo'yicha narx urushi</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">Take rate в эквайринге падает регионально. При 1.5% Silver — маржа после процессинга Uzcard/HUMO минимальна. Нужно non-commission revenue.</span>
+            <span data-lang="uz">Ekvayringda take rate hududiy ravishda tushyapti. 1.5% Silver da — Uzcard/HUMO protsessingdan keyin marja minimal. Komissiyadan boshqa daromad kerak.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="risk">
+        <div class="severity">M</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">Регуляторное давление</span>
+            <span data-lang="uz">Tartibga soluvchi bosim</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">ЦБ РУз ужесточает требования к e-money операторам: KYC, лимиты, отчётность. Каждый новый product feature требует регуляторного review.</span>
+            <span data-lang="uz">O'zR MB e-money operatorlariga talablarni qattiqlashtiryapti: KYC, limitlar, hisobot. Har bir yangi mahsulot xususiyati regulyatory review talab qiladi.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="risk">
+        <div class="severity">M</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">Кешбэк копируется</span>
+            <span data-lang="uz">Cashback nusxalanmoqda</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">2-3% cashback — не моат. Click, Payme и банки уже добавили loyalty. Нужно перейти от "rate war" к ценности данных и mert recommendations.</span>
+            <span data-lang="uz">2-3% cashback — moat emas. Click, Payme va banklar allaqachon loyalty qo'shdi. "Rate war" dan ma'lumot qiymati va merchant recommendations ga o'tish kerak.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="risk">
+        <div class="severity">M</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">CAC растёт по мере зрелости</span>
+            <span data-lang="uz">Bozor yetilishi bilan CAC o'sadi</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">Низко висящие плоды (cash-heavy SME) собраны. Дальнейший рост требует более качественных мерчантов с собственными ожиданиями по интеграции.</span>
+            <span data-lang="uz">Past osilgan mevalar (cash-heavy SME) yig'ilgan. Keyingi o'sish integratsiya bo'yicha o'z talablariga ega yuqori sifatli merchantlarni talab qiladi.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="risk">
+        <div class="severity">L</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">Зависимость от Uzcard / HUMO</span>
+            <span data-lang="uz">Uzcard / HUMO ga bog'liqlik</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">Любое изменение тарифов или политики двух национальных процессингов напрямую бьёт по unit-экономике A-Pay.</span>
+            <span data-lang="uz">Ikki milliy protsessingning tariflar yoki siyosatidagi har qanday o'zgarish A-Pay ning unit-iqtisodiyotiga to'g'ridan-to'g'ri ta'sir qiladi.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SLIDE 7: FUTURE WINS ======= -->
+  <section class="slide" data-slide="7">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:30px;">
+      <div>
+        <div class="eyebrow">
+          <span data-lang="ru" class="show">06 · Будущие победы</span>
+          <span data-lang="uz">06 · Kelajakdagi g'alabalar</span>
+        </div>
+        <h2>
+          <span data-lang="ru" class="show">Куда могут расти <span class="highlight">A-Pay × CDTI</span> в 1-3 года</span>
+          <span data-lang="uz">1-3 yil ichida <span class="highlight">A-Pay × CDTI</span> qaerga o'sishi mumkin</span>
+        </h2>
+      </div>
+      <div class="slide-num">07 / 09</div>
+    </div>
+
+    <div class="future-timeline">
+      <div class="horizon">
+        <div class="horizon-tag"><span class="year">H1</span>0–6 months</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">Conversion-funnel рефактор и tariff upgrade engine</span>
+            <span data-lang="uz">Conversion-funnel refaktor va tariff upgrade engine</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">Перевод существующей базы Silver → Gold через триггерные кампании. Гипотеза: +30% MRR без CAC. KPI — share Gold/Platinum в активной базе.</span>
+            <span data-lang="uz">Mavjud Silver bazasini trigger kampaniyalar orqali Gold ga o'tkazish. Gipoteza: CAC siz +30% MRR. KPI — aktiv bazada Gold/Platinum ulushi.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="horizon">
+        <div class="horizon-tag"><span class="year">H2</span>6–12 months</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">Revenue-based финансирование мерчантов</span>
+            <span data-lang="uz">Merchantlarni Revenue-based moliyalashtirish</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">На основе истории GMV в A-Pay предлагать оборотный кредит / BNPL. Это переход от commission-based к asset-light financial product. Высокая маржа.</span>
+            <span data-lang="uz">A-Pay dagi GMV tarixiga asoslanib aylanma kredit / BNPL taklif qilish. Bu commission-based dan asset-light moliyaviy mahsulotga o'tish. Yuqori marja.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="horizon">
+        <div class="horizon-tag"><span class="year">Y2</span>12–24 months</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">Open API и embedded finance</span>
+            <span data-lang="uz">Open API va embedded finance</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">A-Pay как BaaS-инфраструктура: e-com платформы, marketplaces, ERP-системы встраивают APS-кошелёк и эквайринг. Дистрибуция через чужие каналы.</span>
+            <span data-lang="uz">A-Pay BaaS-infratuzilma sifatida: e-com platformalar, marketpleyslar, ERP tizimlar APS-hamyon va ekvayringni o'rnatadi. Boshqalarning kanallari orqali distribyutsiya.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="horizon">
+        <div class="horizon-tag"><span class="year">Y2</span>12–24 months</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">AI-аналитика для мерчанта</span>
+            <span data-lang="uz">Merchant uchun AI-analitika</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">Использовать ИИ-лабораторию CDTI: прогноз спроса, динамика чека, churn покупателей. Превращает A-Pay из платёжки в business intelligence — high switching cost.</span>
+            <span data-lang="uz">CDTI ning AI-laboratoriyasidan foydalanish: talab prognozi, chek dinamikasi, xaridor churn i. A-Pay ni to'lov tizimidan business intelligence ga aylantiradi — yuqori switching cost.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="horizon">
+        <div class="horizon-tag"><span class="year">Y3</span>24–36 months</div>
+        <div>
+          <h3>
+            <span data-lang="ru" class="show">Cross-border B2B-платежи</span>
+            <span data-lang="uz">Cross-border B2B to'lovlar</span>
+          </h3>
+          <p>
+            <span data-lang="ru" class="show">Экспортные расчёты UZ↔CN, UZ↔CIS. Узбекистан — рост экспорта МСБ к Китаю и СНГ. Ниша, в которой Click и Payme слабы.</span>
+            <span data-lang="uz">UZ↔CN, UZ↔MDH eksport hisob-kitoblari. O'zbekiston — KOB ning Xitoy va MDH ga eksport o'sishi. Click va Payme zaif bo'lgan niche.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SLIDE 8: WHY ME ======= -->
+  <section class="slide" data-slide="8">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:30px;">
+      <div>
+        <div class="eyebrow">
+          <span data-lang="ru" class="show">07 · Почему я</span>
+          <span data-lang="uz">07 · Nima uchun men</span>
+        </div>
+        <h2>
+          <span data-lang="ru" class="show">Зачем <span class="highlight">именно мне</span> доверять этот стрим</span>
+          <span data-lang="uz">Nima uchun bu strimni <span class="highlight">aynan menga</span> ishonib topshirish</span>
+        </h2>
+      </div>
+      <div class="slide-num">08 / 09</div>
+    </div>
+
+    <div class="why-layout">
+      <div class="why-quote">
+        <span data-lang="ru" class="show">"Head of Product B2B — это <span class="accent">пересечение</span> продуктовой стратегии, юнит-экономики и партнёрской работы. Я строю карьеру именно вокруг этого."</span>
+        <span data-lang="uz">"Head of Product B2B — bu mahsulot strategiyasi, unit-iqtisodiyot va hamkorlik ishi <span class="accent">kesishuvi</span>. Mening karyeram aynan shu atrofda qurilgan."</span>
+      </div>
+
+      <div>
+        <div class="why-match">
+          <div class="match-row">
+            <div class="req">
+              <span data-lang="ru" class="show">3+ лет в роли CPO / Head of Product / лидера B2B-стрима</span>
+              <span data-lang="uz">3+ yil CPO / Head of Product / B2B strim lideri rolida</span>
+            </div>
+            <div class="me">
+              <span data-lang="ru" class="show">Опыт строительства и развития продуктовой функции</span>
+              <span data-lang="uz">Mahsulot funksiyasini qurish va rivojlantirish tajribasi</span>
+            </div>
+          </div>
+          <div class="match-row">
+            <div class="req">
+              <span data-lang="ru" class="show">Запуск продуктов с нуля и развитие действующих</span>
+              <span data-lang="uz">Mahsulotlarni noldan ishga tushirish va mavjudlarini rivojlantirish</span>
+            </div>
+            <div class="me">
+              <span data-lang="ru" class="show">0→1 и 1→N кейсы в моей практике</span>
+              <span data-lang="uz">Amaliyotimda 0→1 va 1→N keyslar</span>
+            </div>
+          </div>
+          <div class="match-row">
+            <div class="req">
+              <span data-lang="ru" class="show">Стратегия, PnL, юнит-экономика</span>
+              <span data-lang="uz">Strategiya, PnL, unit-iqtisodiyot</span>
+            </div>
+            <div class="me">
+              <span data-lang="ru" class="show">Управлял PnL продукта, считаю CAC / LTV / Take rate</span>
+              <span data-lang="uz">Mahsulot PnL ni boshqarganman, CAC / LTV / Take rate hisoblayman</span>
+            </div>
+          </div>
+          <div class="match-row">
+            <div class="req">
+              <span data-lang="ru" class="show">Опыт с POS-продуктами (преимущество)</span>
+              <span data-lang="uz">POS mahsulotlari bilan tajriba (afzallik)</span>
+            </div>
+            <div class="me">
+              <span data-lang="ru" class="show">Понимание merchant-side ККМ, эквайринга, чека</span>
+              <span data-lang="uz">Merchant tomonidagi KKM, ekvayring, chekni tushunish</span>
+            </div>
+          </div>
+          <div class="match-row">
+            <div class="req">
+              <span data-lang="ru" class="show">Roadmap, метрики, риск-менеджмент</span>
+              <span data-lang="uz">Roadmap, metrikalar, risk-menejment</span>
+            </div>
+            <div class="me">
+              <span data-lang="ru" class="show">Работаю с OKR-фреймворком и Now/Next/Later</span>
+              <span data-lang="uz">OKR-freymvork va Now/Next/Later bilan ishlayman</span>
+            </div>
+          </div>
+          <div class="match-row">
+            <div class="req">
+              <span data-lang="ru" class="show">Русский C1, Английский C1</span>
+              <span data-lang="uz">Rus C1, Ingliz C1</span>
+            </div>
+            <div class="me">
+              <span data-lang="ru" class="show">Свободно работаю в обоих языках + узбекский</span>
+              <span data-lang="uz">Ikkala tilda + o'zbekcha erkin ishlayman</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-note">
+          <span data-lang="ru" class="show">⚐ Этот блок отредактируйте под свой реальный опыт — добавьте 2-3 конкретных кейса: какой продукт запустили / какой метрике увеличили / каким PnL управляли.</span>
+          <span data-lang="uz">⚐ Bu blokni o'z real tajribangizga moslang — 2-3 ta aniq keys qo'shing: qanday mahsulot ishga tushirgansiz / qaysi metrikani oshirgansiz / qanday PnL ni boshqargansiz.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SLIDE 9: CLOSING ======= -->
+  <section class="slide closing" data-slide="9">
+    <div class="eyebrow">
+      <span data-lang="ru" class="show">Готов обсудить</span>
+      <span data-lang="uz">Muhokama qilishga tayyorman</span>
+    </div>
+    <h1>
+      <span data-lang="ru" class="show">Поехали<span class="highlight">.</span></span>
+      <span data-lang="uz">Ketdik<span class="highlight">.</span></span>
+    </h1>
+    <div class="sub">
+      <span data-lang="ru" class="show">Готов погрузиться в реальные данные A-Pay Business, посчитать unit-экономику и предложить first-90-days план.</span>
+      <span data-lang="uz">A-Pay Business ning real ma'lumotlariga sho'ng'ish, unit-iqtisodiyotni hisoblash va first-90-days rejasini taklif qilishga tayyorman.</span>
+    </div>
+
+    <div class="closing-cta">
+      <div class="badge">
+        <span data-lang="ru" class="show">⌖ Head of Product · B2B Stream</span>
+        <span data-lang="uz">⌖ Head of Product · B2B Stream</span>
+      </div>
+      <div class="badge">A-Pay × CDTI · 2026</div>
+      <div class="badge">
+        <span data-lang="ru" class="show">→ Вопросы и обсуждение</span>
+        <span data-lang="uz">→ Savol va muhokama</span>
+      </div>
+    </div>
+
+    <div style="margin-top:48px; margin-bottom:14px;">
+      <div class="eyebrow" style="margin-bottom:0">
+        <span data-lang="ru" class="show">Источники · 12 ссылок</span>
+        <span data-lang="uz">Manbalar · 12 havola</span>
+      </div>
+    </div>
+    <div class="sources-block">
+      <a href="https://www.statista.com/outlook/fmo/digital-payments/uzbekistan" target="_blank" rel="noopener">
+        <span><span class="ref-n">[1]</span> Digital Payments Market UZ 2025</span>
+        <span class="ref-domain">statista.com</span>
+      </a>
+      <a href="https://www.8b.world/blog/uzbekistan-fintech-market-ecosystem" target="_blank" rel="noopener">
+        <span><span class="ref-n">[2]</span> Cards, POS, FPS volumes</span>
+        <span class="ref-domain">8b.world</span>
+      </a>
+      <a href="https://finovate.com/finovate-global-uzbekistan-fintech-innovation-and-banking-breakthroughs-in-central-asia/" target="_blank" rel="noopener">
+        <span><span class="ref-n">[3]</span> UZ market overview, 37M population</span>
+        <span class="ref-domain">finovate.com</span>
+      </a>
+      <a href="https://astanatimes.com/2025/07/halyk-bank-and-uzbekistans-click-join-forces-in-major-fintech-deal/" target="_blank" rel="noopener">
+        <span><span class="ref-n">[4]</span> Halyk × Click $176.4M deal (Jul 2025)</span>
+        <span class="ref-domain">astanatimes.com</span>
+      </a>
+      <a href="https://ffnews.com/newsarticle/fintech/tbc-uzbekistan-fintech-top-200/" target="_blank" rel="noopener">
+        <span><span class="ref-n">[5]</span> TBC UZ 19.7M ecosystem + BILLZ</span>
+        <span class="ref-domain">ffnews.com</span>
+      </a>
+      <a href="https://uzum.com/en/" target="_blank" rel="noopener">
+        <span><span class="ref-n">[6]</span> Uzum $2.3B valuation</span>
+        <span class="ref-domain">uzum.com</span>
+      </a>
+      <a href="https://cdti.uz/" target="_blank" rel="noopener">
+        <span><span class="ref-n">[7]</span> CDTI · 6+ y, 200K+ clients, 90+ branches</span>
+        <span class="ref-domain">cdti.uz</span>
+      </a>
+      <a href="https://a-pay.uz/" target="_blank" rel="noopener">
+        <span><span class="ref-n">[8]</span> A-Pay · cashback, APS wallet, license №21</span>
+        <span class="ref-domain">a-pay.uz</span>
+      </a>
+      <a href="https://a-pay.uz/business" target="_blank" rel="noopener">
+        <span><span class="ref-n">[9]</span> A-Pay Business · Silver / Gold / Platinum</span>
+        <span class="ref-domain">a-pay.uz/business</span>
+      </a>
+      <a href="https://smartpos.uz/" target="_blank" rel="noopener">
+        <span><span class="ref-n">[10]</span> Smart Business POS</span>
+        <span class="ref-domain">smartpos.uz</span>
+      </a>
+      <a href="https://click.uz/en/news/176/click-i-halyk-bank-obyavlyayut-o-strategicheskom-partnerstve-tenge-bank-stanovitsya-klyuchevim-zvenom-v-sdelke" target="_blank" rel="noopener">
+        <span><span class="ref-n">[11]</span> Click 20M+ users (official)</span>
+        <span class="ref-domain">click.uz</span>
+      </a>
+      <a href="https://cbu.uz/ru/press_center/news/269533/" target="_blank" rel="noopener">
+        <span><span class="ref-n">[12]</span> ЦБ РУз · регулирование e-money</span>
+        <span class="ref-domain">cbu.uz</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <button id="prev" aria-label="Previous">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="counter" id="counter">01 / 09</span>
+  <button id="next" aria-label="Next">→</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const dotsContainer = document.getElementById('dots');
+
+  // build dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = dotsContainer.querySelectorAll('.dot');
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= total) return;
+    slides[current].classList.remove('active');
+    if (idx < current) slides[current].classList.add('prev');
+    else slides[current].classList.remove('prev');
+    current = idx;
+    slides.forEach(s => s.classList.remove('prev'));
+    slides[current].classList.add('active');
+    update();
+  }
+
+  function update() {
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    progress.style.width = ((current + 1) / total) * 100 + '%';
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault(); goTo(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); goTo(current - 1);
+    } else if (e.key === 'Home') {
+      goTo(0);
+    } else if (e.key === 'End') {
+      goTo(total - 1);
+    }
+  });
+
+  // touch swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX);
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 60) {
+      if (dx < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+  });
+
+  // LANGUAGE SWITCH
+  const langButtons = document.querySelectorAll('[data-set-lang]');
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.classList.toggle('show', el.dataset.lang === lang);
+    });
+    langButtons.forEach(b => b.classList.toggle('active', b.dataset.setLang === lang));
+  }
+  langButtons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  update();
+</script>
+</body>
+</html>
